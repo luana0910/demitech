@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteSettings {
+  id           Int      @id @default(1)
+  heroBadge    String   @default("LÀM WEB NHANH GIÁ RẺ 24H–48H • DỊCH VỤ MARKETING TRỌN GÓI")
+  heroTitle    String   @default("Làm Web siêu tốc 24h–48h giá tiết kiệm — Bứt phá doanh thu Marketing thực chiến")
+  heroDesc     String   @default("Giải pháp toàn diện cho Shop, Startup và Doanh nghiệp: Bàn giao Website chuẩn đẹp, chuẩn SEO chỉ trong 24h–48h với chi phí tối ưu, kết hợp dịch vụ Marketing đa kênh & AI tự động chốt đơn.")
+  expressPrice String   @default("24h – 48h • Từ 2.9 Tr")
+  hotline      String   @default("0909 686 888")
+  email        String   @default("hello@demitech.vn")
+  enable3D     Boolean  @default(true)
+  showBadge    Boolean  @default(true)
+  showCopilot  Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+}
+
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  need      String
+  source    String   @default("Trang chủ")
+  budget    String?
+  status    String   @default("Mới")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogPost {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique
+  title           String
+  keyword         String
+  category        String
+  metaDescription String
+  body            String
+  seoScore        Int      @default(90)
+  status          String   @default("PUBLISHED")
+  publishedDate   String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
